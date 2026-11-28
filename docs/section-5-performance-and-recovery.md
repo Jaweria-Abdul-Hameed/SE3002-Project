@@ -107,6 +107,12 @@ so approval stops after 30 calls.
   - k6 and the system share one laptop, so these are best-case numbers with no network latency.
   - 5 users is a small load. The results say nothing about 50 or 500 users.
   - The free-tier caps (5 paid users, 30 work orders) would stop a much larger realistic test first.
+- **Repeated on the CI runner** (job `performance`, run
+  [46175317182](https://github.com/Jaweria-Abdul-Hameed/SE3002-Project/actions/runs/46175317182): Linux, Intel Xeon,
+  4 cores). All four runs were again within the limits: p95 37.8 and 37.7 ms at 1 user, 24.9 and 25.0 ms at
+  5 users, 0 % failures, 0.99 and 4.93 requests/s. The same pattern (1 user slower at p95 than 5) appears on
+  different hardware, which supports the warm-up explanation. The reported figures above remain the team
+  machine's; the CI ones are in the artifact `performance-results`.
 - **Risk PR-12** ("submitting is slow or fails under concurrent use") stays **Low**. It is now confirmed by
   measurement, not only by the spike.
 
@@ -134,7 +140,8 @@ test class is **not** `@Transactional`, so each service call really commits or r
 | 5 | Retry once more (a second click) | Refused ("already approved"); still **exactly 1** work order: no duplicate |
 
 **Results**
-- **Pass:** 1 test, 0 failures, 83 s including container start-up.
+- **Pass:** 1 test, 0 failures, 83 s including container start-up. It also passes in CI (job `tests`, step
+  "Section 5: failure-and-recovery test of approve", run 46175317182).
   Evidence: `docs/evidence/recovery/ApproveFailureRecoveryIT-pass.txt` and `TEST-ApproveFailureRecoveryIT-pass.xml`.
 - **The test can fail.** To prove it detects partial writes, we temporarily removed `@Transactional` from
   `RequestService.approve` and ran the test again. It **failed at step 2**:
