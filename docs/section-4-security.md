@@ -22,6 +22,10 @@ All three also run in CI:
 - Dependency-Check is job `dependency-audit`;
 - the reports are uploaded as the artifacts `security-results` and `dependency-check-report`.
 
+CI run [46168048744](https://github.com/Jaweria-Abdul-Hameed/SE3002-Project/actions/runs/46168048744) (PR #27)
+reproduced the local results exactly: all 11 security checks passed, ZAP found the same 8 alert rules with the
+same instance counts (0 active scans, 0 spider), and Dependency-Check found the same 69 of 263.
+
 ## 4.1 Attack surface of the two workflows
 
 The browser talks only to nginx on port 3000:
