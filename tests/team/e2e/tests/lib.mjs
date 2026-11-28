@@ -22,7 +22,14 @@ export function resetEnvironment() {
 const sessions = {};
 async function session(user) {
   if (!sessions[user]) {
-    const r = await call('POST', '/auth/signin', null, { email: USERS[user].email, password: PASSWORD, type: 'client' });
+    let r = await call('POST', '/auth/signin', null, { email: USERS[user].email, password: PASSWORD, type: 'client' });
+    // Sign-in is anonymous, and anonymous calls share 20 a minute per IP with the seed script and the app's
+    // own anonymous calls. A 429 here is the environment's limit (risk PJ-3), not the test's subject: wait for
+    // the budget to refill (up to about 90 s) instead of failing.
+    for (let i = 0; r.status === 429 && i < 18; i++) {
+      await new Promise((done) => setTimeout(done, 5_000));
+      r = await call('POST', '/auth/signin', null, { email: USERS[user].email, password: PASSWORD, type: 'client' });
+    }
     if (r.status !== 200) throw new Error(`sign-in failed for ${user}: ${r.status} ${JSON.stringify(r.body)}`);
     sessions[user] = { accessToken: r.body.accessToken, refreshToken: r.body.refreshToken };
   }
