@@ -1,0 +1,234 @@
+[
+  {
+    "method": "GET",
+    "route": "/api/additional-costs/work-order/{id}",
+    "count": 3,
+    "statuses": {
+      "200": 3
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/auth/logout",
+    "count": 1,
+    "statuses": {
+      "200": 1
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/auth/me",
+    "count": 51,
+    "statuses": {
+      "200": 50,
+      "401": 1
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/auth/refresh",
+    "count": 1,
+    "statuses": {
+      "401": 1
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/comments/count/{id}",
+    "count": 4,
+    "statuses": {
+      "200": 4
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/companies/{id}",
+    "count": 49,
+    "statuses": {
+      "200": 49
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/custom-fields",
+    "count": 6,
+    "statuses": {
+      "200": 6
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/labors/work-order/{id}",
+    "count": 3,
+    "statuses": {
+      "200": 3
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/license/state",
+    "count": 51,
+    "statuses": {
+      "200": 51
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/multi-parts",
+    "count": 6,
+    "statuses": {
+      "200": 6
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/notifications/search",
+    "count": 45,
+    "statuses": {
+      "200": 45
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/part-quantities/work-order/{id}",
+    "count": 3,
+    "statuses": {
+      "200": 3
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/parts/mini",
+    "count": 6,
+    "statuses": {
+      "200": 6
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/relations/work-order/{id}",
+    "count": 3,
+    "statuses": {
+      "200": 3
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/requests",
+    "count": 4,
+    "statuses": {
+      "200": 4
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/requests/{id}",
+    "count": 16,
+    "statuses": {
+      "200": 14,
+      "401": 1,
+      "403": 1
+    }
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/requests/{id}",
+    "count": 2,
+    "statuses": {
+      "200": 1,
+      "403": 1
+    }
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/requests/{id}/approve",
+    "count": 7,
+    "statuses": {
+      "200": 4,
+      "401": 1,
+      "403": 2
+    }
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/requests/{id}/cancel?reason",
+    "count": 5,
+    "statuses": {
+      "200": 3,
+      "403": 1,
+      "406": 1
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/requests/pending",
+    "count": 21,
+    "statuses": {
+      "200": 21
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/requests/search",
+    "count": 85,
+    "statuses": {
+      "200": 85
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/tasks/work-order/{id}",
+    "count": 3,
+    "statuses": {
+      "200": 3
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/users/{id}",
+    "count": 8,
+    "statuses": {
+      "200": 8
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/users/mini?withRequesters",
+    "count": 45,
+    "statuses": {
+      "200": 45
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/work-orders/{id}",
+    "count": 4,
+    "statuses": {
+      "200": 4
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/work-orders/search",
+    "count": 4,
+    "statuses": {
+      "200": 4
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/api/work-orders/search/mini",
+    "count": 4,
+    "statuses": {
+      "200": 4
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/api/work-orders/urgent",
+    "count": 45,
+    "statuses": {
+      "200": 45
+    }
+  }
+]
