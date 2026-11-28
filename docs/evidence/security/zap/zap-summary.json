@@ -1,0 +1,148 @@
+{
+  "tool": "OWASP ZAP 2.17.0",
+  "image": "ghcr.io/zaproxy/zaproxy:stable",
+  "mode": "safe (passive scan only)",
+  "activeScans": 0,
+  "spiderScans": 0,
+  "target": "http://host.docker.internal:3000",
+  "specs": [
+    "tests/uc1-submit-request.spec.mjs",
+    "tests/uc2-approve-request.spec.mjs",
+    "tests/uc3-reject-request.spec.mjs",
+    "tests/security-access.spec.mjs"
+  ],
+  "playwrightExitCode": 0,
+  "messagesRecorded": 1746,
+  "alertsByRisk": {
+    "High": 0,
+    "Medium": 5,
+    "Low": 2,
+    "Informational": 1
+  },
+  "rules": [
+    {
+      "pluginId": "10098",
+      "alert": "Cross-Domain Misconfiguration",
+      "risk": "Medium",
+      "confidence": "Medium",
+      "cweid": "264",
+      "count": 23,
+      "solution": "Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).\nConfigure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.",
+      "examples": [
+        "POST /api/notifications/search",
+        "POST /api/requests/search",
+        "POST /api/requests",
+        "PATCH /api/requests/2/approve",
+        "PATCH /api/requests/3/cancel?reason=Not%20needed%20any%20more"
+      ]
+    },
+    {
+      "pluginId": "10055",
+      "alert": "CSP: Wildcard Directive",
+      "risk": "Medium",
+      "confidence": "High",
+      "cweid": "693",
+      "count": 10,
+      "solution": "Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.",
+      "examples": [
+        "GET /app/requests",
+        "GET /app/requests/2",
+        "GET /app/requests/3",
+        "GET /app/requests/6",
+        "GET /app/requests/7"
+      ]
+    },
+    {
+      "pluginId": "10055",
+      "alert": "CSP: script-src unsafe-inline",
+      "risk": "Medium",
+      "confidence": "High",
+      "cweid": "693",
+      "count": 10,
+      "solution": "Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.",
+      "examples": [
+        "GET /app/requests",
+        "GET /app/requests/2",
+        "GET /app/requests/3",
+        "GET /app/requests/6",
+        "GET /app/requests/7"
+      ]
+    },
+    {
+      "pluginId": "10055",
+      "alert": "CSP: style-src unsafe-inline",
+      "risk": "Medium",
+      "confidence": "High",
+      "cweid": "693",
+      "count": 10,
+      "solution": "Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.",
+      "examples": [
+        "GET /app/requests",
+        "GET /app/requests/2",
+        "GET /app/requests/3",
+        "GET /app/requests/6",
+        "GET /app/requests/7"
+      ]
+    },
+    {
+      "pluginId": "90003",
+      "alert": "Sub Resource Integrity Attribute Missing",
+      "risk": "Medium",
+      "confidence": "High",
+      "cweid": "345",
+      "count": 10,
+      "solution": "Provide a valid integrity attribute to the tag.",
+      "examples": [
+        "GET /app/requests",
+        "GET /app/requests/2",
+        "GET /app/requests/3",
+        "GET /app/requests/6",
+        "GET /app/requests/7"
+      ]
+    },
+    {
+      "pluginId": "10036",
+      "alert": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+      "risk": "Low",
+      "confidence": "High",
+      "cweid": "497",
+      "count": 105,
+      "solution": "Ensure that your web server, application server, load balancer, etc. is configured to suppress the \"Server\" header or provide generic details.",
+      "examples": [
+        "GET /static/css/main.1a476621.css",
+        "GET /runtime-env.js",
+        "GET /app/requests",
+        "GET /api/license/state",
+        "GET /api/auth/me"
+      ]
+    },
+    {
+      "pluginId": "10096",
+      "alert": "Timestamp Disclosure - Unix",
+      "risk": "Low",
+      "confidence": "Low",
+      "cweid": "497",
+      "count": 1,
+      "solution": "Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.",
+      "examples": [
+        "GET /static/js/main.3a77ae5e.js"
+      ]
+    },
+    {
+      "pluginId": "10109",
+      "alert": "Modern Web Application",
+      "risk": "Informational",
+      "confidence": "Medium",
+      "cweid": "-1",
+      "count": 10,
+      "solution": "This is an informational alert and so no changes are required.",
+      "examples": [
+        "GET /app/requests",
+        "GET /app/requests/2",
+        "GET /app/requests/3",
+        "GET /app/requests/6",
+        "GET /app/requests/7"
+      ]
+    }
+  ]
+}

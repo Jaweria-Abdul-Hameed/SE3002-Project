@@ -8,12 +8,14 @@ export default defineConfig({
   workers: 1,
   fullyParallel: false,
   retries: 0,
-  reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
+  reporter: [['list'], ['html', { outputFolder: process.env.PW_REPORT_DIR ?? 'playwright-report', open: 'never' }]],
   use: {
     baseURL: process.env.BASE_URL_UI ?? 'http://localhost:3000',
     headless: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // Section 4: with ZAP_PROXY set, all browser traffic goes through OWASP ZAP (passive scan).
+    ...(process.env.ZAP_PROXY ? { proxy: { server: process.env.ZAP_PROXY }, ignoreHTTPSErrors: true } : {}),
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
 });

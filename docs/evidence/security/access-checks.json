@@ -1,0 +1,317 @@
+{
+  "matrix": [
+    {
+      "action": "Submit a request (W1)",
+      "route": "POST /api/requests",
+      "requester": "allow",
+      "admin": "allow",
+      "limitedAdmin": "deny",
+      "checks": [
+        "AC-01"
+      ]
+    },
+    {
+      "action": "List requests",
+      "route": "POST /api/requests/search",
+      "requester": "own",
+      "admin": "allow",
+      "limitedAdmin": "allow",
+      "checks": [
+        "AC-04"
+      ]
+    },
+    {
+      "action": "View a request",
+      "route": "GET /api/requests/{id}",
+      "requester": "own",
+      "admin": "allow",
+      "limitedAdmin": "allow",
+      "checks": [
+        "AC-04"
+      ]
+    },
+    {
+      "action": "Edit a pending request",
+      "route": "PATCH /api/requests/{id}",
+      "requester": "own",
+      "admin": "allow",
+      "limitedAdmin": "allow",
+      "checks": [
+        "AC-05"
+      ]
+    },
+    {
+      "action": "Approve a request (W2)",
+      "route": "PATCH /api/requests/{id}/approve",
+      "requester": "deny",
+      "admin": "allow",
+      "limitedAdmin": "allow",
+      "checks": [
+        "AC-02",
+        "AC-06"
+      ]
+    },
+    {
+      "action": "Reject a request with feedback (W2)",
+      "route": "PATCH /api/requests/{id}/cancel?reason=",
+      "requester": "deny",
+      "admin": "allow",
+      "limitedAdmin": "allow",
+      "checks": [
+        "AC-03",
+        "AC-07"
+      ]
+    },
+    {
+      "action": "Any of the above without signing in",
+      "route": "all /api/requests routes",
+      "requester": "deny",
+      "admin": "deny",
+      "limitedAdmin": "deny",
+      "checks": [
+        "AC-08"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "AC-01",
+      "role": "Requester",
+      "action": "Submit a request (W1)",
+      "route": "POST /api/requests",
+      "expected": "allowed",
+      "observed": "allowed: HTTP 200, confirmation shown, stored as created by requester1",
+      "evidence": {
+        "status": 200,
+        "request": {
+          "id": 1,
+          "title": "SEC Leaking tap in Room 101",
+          "cancelled": false,
+          "cancellationReason": null,
+          "workOrder": null,
+          "createdBy": 4
+        }
+      }
+    },
+    {
+      "id": "AC-02",
+      "role": "Requester",
+      "action": "Approve own pending request (W2)",
+      "route": "PATCH /api/requests/{id}/approve",
+      "expected": "denied",
+      "observed": "denied: no Approve button; direct call HTTP 403 \"Forbidden\"; request still pending, no work order",
+      "evidence": {
+        "ui": "Approve button count 0",
+        "response": {
+          "status": 403,
+          "body": {
+            "success": false,
+            "message": "Forbidden"
+          }
+        },
+        "after": {
+          "id": 2,
+          "title": "SEC Requester tries to approve",
+          "cancelled": false,
+          "cancellationReason": null,
+          "workOrder": null,
+          "createdBy": 4
+        }
+      }
+    },
+    {
+      "id": "AC-03",
+      "role": "Requester",
+      "action": "Reject own pending request (W2)",
+      "route": "PATCH /api/requests/{id}/cancel",
+      "expected": "denied",
+      "observed": "denied: no Reject button; direct call HTTP 403 \"Forbidden\"; request not cancelled",
+      "evidence": {
+        "ui": "Reject button count 0",
+        "response": {
+          "status": 403,
+          "body": {
+            "success": false,
+            "message": "Forbidden"
+          }
+        },
+        "after": {
+          "id": 3,
+          "title": "SEC Requester tries to reject",
+          "cancelled": false,
+          "cancellationReason": null,
+          "workOrder": null,
+          "createdBy": 4
+        }
+      }
+    },
+    {
+      "id": "AC-04",
+      "role": "Requester",
+      "action": "View another requester's request",
+      "route": "POST /api/requests/search, GET /api/requests/{id}",
+      "expected": "denied",
+      "observed": "denied: not in requester2's list; direct call HTTP 403 \"Access denied\"",
+      "evidence": {
+        "ui": "row count 0 in requester2 list",
+        "response": {
+          "status": 403,
+          "body": {
+            "success": false,
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "id": "AC-05",
+      "role": "Requester",
+      "action": "Edit another requester's pending request",
+      "route": "PATCH /api/requests/{id}",
+      "expected": "denied",
+      "observed": "denied: HTTP 403 \"Forbidden\"; title unchanged",
+      "evidence": {
+        "response": {
+          "status": 403,
+          "body": {
+            "success": false,
+            "message": "Forbidden"
+          }
+        },
+        "after": {
+          "id": 5,
+          "title": "SEC Request requester2 tries to edit",
+          "cancelled": false,
+          "cancellationReason": null,
+          "workOrder": null,
+          "createdBy": 4
+        }
+      }
+    },
+    {
+      "id": "AC-06",
+      "role": "Admin",
+      "action": "Approve a pending request (W2)",
+      "route": "PATCH /api/requests/{id}/approve",
+      "expected": "allowed",
+      "observed": "allowed: HTTP 200, work order #1 (OPEN) created and opened",
+      "evidence": {
+        "status": 200,
+        "workOrder": {
+          "id": 1,
+          "status": "OPEN",
+          "parentRequest": 6
+        }
+      }
+    },
+    {
+      "id": "AC-07",
+      "role": "Admin",
+      "action": "Reject a pending request with feedback (W2)",
+      "route": "PATCH /api/requests/{id}/cancel",
+      "expected": "allowed",
+      "observed": "allowed: HTTP 200, request cancelled with the reason stored",
+      "evidence": {
+        "status": 200,
+        "after": {
+          "id": 7,
+          "title": "SEC Admin rejects",
+          "cancelled": true,
+          "cancellationReason": "Duplicate of an open request",
+          "workOrder": null,
+          "createdBy": 4
+        }
+      }
+    },
+    {
+      "id": "AC-08",
+      "role": "No session (signed out)",
+      "action": "Open the requests screen; view and approve a request",
+      "route": "/app/requests, GET and PATCH /api/requests/{id}…",
+      "expected": "denied",
+      "observed": "denied: login form shown instead of the requests table; API HTTP 401 and 401",
+      "evidence": {
+        "url": "/app/requests",
+        "screen": "login form, no requests table",
+        "view": 401,
+        "approve": 401,
+        "rateLimited429BeforeDecision": 0
+      }
+    },
+    {
+      "id": "SC-1",
+      "role": "Requester",
+      "action": "Inspect where the session is kept and the cookie attributes",
+      "route": "browser storage",
+      "expected": "session not readable by page scripts (HttpOnly, Secure cookie)",
+      "observed": "no session cookie; accessToken and refreshToken in localStorage (readable by any script on the page); cookies: utm_tracking_data (HttpOnly false, Secure false, SameSite Lax, expires 2026-12-28)",
+      "evidence": {
+        "cookies": [
+          {
+            "name": "utm_tracking_data",
+            "domain": "host.docker.internal",
+            "path": "/",
+            "expires": "2026-12-28",
+            "httpOnly": false,
+            "secure": false,
+            "sameSite": "Lax",
+            "length": 197
+          }
+        ],
+        "localStorageKeys": [
+          "accessToken",
+          "lang",
+          "refreshToken",
+          "companyId"
+        ]
+      }
+    },
+    {
+      "id": "SC-2",
+      "role": "Requester",
+      "action": "Log out, then reuse the old access and refresh tokens",
+      "route": "POST /api/auth/logout, GET /api/auth/me, POST /api/auth/refresh",
+      "expected": "old tokens rejected",
+      "observed": "before 200; logout 200; old access token 401; old refresh token 401",
+      "evidence": {
+        "before": 200,
+        "logout": 200,
+        "afterAccess": 401,
+        "afterRefresh": 401
+      }
+    },
+    {
+      "id": "SC-3",
+      "role": "Any",
+      "action": "Read the response headers of the page and an API call",
+      "route": "/account/login, /api/…",
+      "expected": "anti-framing, no-sniff and CSP present",
+      "observed": "page: CSP present (frame-ancestors 'none'), X-Frame-Options DENY, nosniff; HSTS absent (HTTP only); API: X-Frame-Options DENY",
+      "evidence": {
+        "page": {
+          "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' google.com https://*.paddle.com https://*.googletagmanager.com https://*.clarity.ms https://*.intercomcdn.com https://*.intercom.io https://*.google.com https://*.googleapis.com https://*.googleadservices.com https://*.doubleclick.net https://public.profitwell.com https://*.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.paddle.com; img-src 'self' data: blob: google.com https://*.google.com https://*.googleapis.com https://*.gstatic.com https://*.doubleclick.net https://*.googleadservices.com https://*.intercomcdn.com https://static.intercomassets.com https://storage.googleapis.com https://*.clarity.ms https://*.bing.com; font-src 'self' data: https://*.gstatic.com https://*.intercomcdn.com; connect-src 'self' wss: ws: https://api.atlas-cmms.com https://*.ingest.sentry.io https://*.ingest.de.sentry.io https://*.intercom.io https://*.clarity.ms https://*.google.com google.com https://*.google-analytics.com https://*.doubleclick.net https://*.paddle.com https://*.googleapis.com https://*.profitwell.com; media-src 'self' https://*.intercomcdn.com; frame-src 'self' https://*.intercomcdn.com https://*.google.com https://*.intercom.io https://*.paddle.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+          "x-frame-options": "DENY",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "strict-transport-security": null,
+          "permissions-policy": null,
+          "server": "nginx/1.31.9",
+          "cache-control": null,
+          "access-control-allow-origin": null
+        },
+        "api": {
+          "url": "/api/requests/search",
+          "content-security-policy": null,
+          "x-frame-options": "DENY",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": null,
+          "strict-transport-security": null,
+          "permissions-policy": null,
+          "server": "nginx/1.31.9",
+          "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+          "access-control-allow-origin": "*"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2622 @@
+{
+  "tool": "OWASP Dependency-Check 13.0.0",
+  "image": "owasp/dependency-check:13.0.0",
+  "reportDate": "2026-11-28T16:53:40.456082705Z",
+  "vulnerabilityData": "NVD JSON 2.0 data feeds (https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz)",
+  "dependenciesScanned": 263,
+  "npmPackagesInLockFile": 2466,
+  "vulnerableDependencies": 69,
+  "vulnerabilitiesBySeverity": {
+    "CRITICAL": 38,
+    "HIGH": 127,
+    "MEDIUM": 106,
+    "LOW": 22,
+    "MODERATE": 49
+  },
+  "vulnerable": [
+    {
+      "package": "atlas-api.jar: grpc-netty-shaded-1.76.3.jar",
+      "file": "atlas-api.jar: grpc-netty-shaded-1.76.3.jar",
+      "highest": "CRITICAL",
+      "count": 73,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-45674",
+          "severity": "CRITICAL",
+          "cvss": 10,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47691",
+          "severity": "CRITICAL",
+          "cvss": 10,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42581",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2019-20444",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2019-20445",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-33186",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42579",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42584",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-56820",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-75595",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44249",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-33871",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-48006",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-48059",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59901",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-75596",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2025-55163",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2015-2156",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2019-16869",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-37136",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-37137",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-41881",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-44487",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-33870",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42583",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42585",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42587",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44248",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44250",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44890",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44891",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44893",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-45416",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-46340",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-48043",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-50010",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-50011",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59902",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59903",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-73507",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-73508",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-56821",
+          "severity": "HIGH",
+          "cvss": 7.4,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-56822",
+          "severity": "HIGH",
+          "cvss": 7.4,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42586",
+          "severity": "HIGH",
+          "cvss": 7.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2025-58057",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59899",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59898",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-62380",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-45673",
+          "severity": "MEDIUM",
+          "cvss": 6.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-43797",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-34462",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2025-67735",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42580",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-56818",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59920",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59921",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-21295",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-21409",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-21290",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-24823",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2024-47535",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2025-25193",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59919",
+          "severity": "MEDIUM",
+          "cvss": 5.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-50560",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59900",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2024-29025",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41417",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47244",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-50020",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2014-3488",
+          "severity": "MEDIUM",
+          "cvss": 5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-45536",
+          "severity": "MEDIUM",
+          "cvss": 4,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2025-58056",
+          "severity": "LOW",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-42578",
+          "severity": "LOW",
+          "cvss": 7.5,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: tomcat-embed-core-10.1.55.jar",
+      "file": "atlas-api.jar: tomcat-embed-core-10.1.55.jar",
+      "highest": "CRITICAL",
+      "count": 19,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-65637",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65905",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-53434",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-55276",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59083",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59084",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65182",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-68525",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65183",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-66422",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-68569",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65927",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-68763",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-53404",
+          "severity": "HIGH",
+          "cvss": 7.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-73180",
+          "severity": "MEDIUM",
+          "cvss": 6.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-55955",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-55956",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-50229",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-66299",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: spring-core-6.2.19.jar",
+      "file": "atlas-api.jar: spring-core-6.2.19.jar",
+      "highest": "CRITICAL",
+      "count": 17,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-47884",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47890",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47891",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47892",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59313",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59283",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47885",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47886",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47888",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47889",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47893",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59282",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47883",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-47887",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59281",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59280",
+          "severity": "MEDIUM",
+          "cvss": 4.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-59314",
+          "severity": "LOW",
+          "cvss": 3.7,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: minio-8.6.0.jar",
+      "file": "atlas-api.jar: minio-8.6.0.jar",
+      "highest": "CRITICAL",
+      "count": 11,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-33419",
+          "severity": "CRITICAL",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-43858",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-28433",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-28434",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-21287",
+          "severity": "HIGH",
+          "cvss": 7.7,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2018-1000538",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2020-11012",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-34204",
+          "severity": "HIGH",
+          "cvss": 7.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-21362",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-21390",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-35919",
+          "severity": "LOW",
+          "cvss": 2.7,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/io.github.jav/expo-server-sdk@1.1.0",
+      "file": "atlas-api.jar: expo-server-sdk-1.1.0.jar",
+      "highest": "CRITICAL",
+      "count": 9,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2017-17485",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2017-7525",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2018-7489",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2020-10650",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-20190",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2020-36518",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-42003",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-42004",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-35116",
+          "severity": "MEDIUM",
+          "cvss": 4.7,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: grpc-opentelemetry-1.76.3.jar",
+      "file": "atlas-api.jar: grpc-opentelemetry-1.76.3.jar",
+      "highest": "CRITICAL",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-33186",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.5.2",
+      "file": "atlas-api.jar: httpclient5-5.5.2.jar",
+      "highest": "CRITICAL",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-71290",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-64607",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: kotlin-stdlib-1.9.25.jar",
+      "file": "atlas-api.jar: kotlin-stdlib-1.9.25.jar",
+      "highest": "CRITICAL",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-53914",
+          "severity": "CRITICAL",
+          "cvss": 9.8,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2020-29582",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: grpc-context-1.76.3.jar",
+      "file": "atlas-api.jar: grpc-context-1.76.3.jar",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-33186",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: grpc-core-1.76.3.jar",
+      "file": "atlas-api.jar: grpc-core-1.76.3.jar",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-33186",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: grpc-protobuf-1.76.3.jar",
+      "file": "atlas-api.jar: grpc-protobuf-1.76.3.jar",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-33186",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: simple-xml-safe-2.7.1.jar",
+      "file": "atlas-api.jar: simple-xml-safe-2.7.1.jar",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2017-1000190",
+          "severity": "CRITICAL",
+          "cvss": 9.1,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/proxy-addr@2.0.7",
+      "file": "proxy-addr:2.0.7",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-jqcg-44mw-7w3h",
+          "severity": "CRITICAL",
+          "cvss": 9.100000381469727,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/shell-quote@1.10.0",
+      "file": "shell-quote:1.10.0",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-pqg4-j6r4-53mv",
+          "severity": "CRITICAL",
+          "cvss": 8.100000381469727,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/swiper@8.2.2",
+      "file": "swiper:8.2.2",
+      "highest": "CRITICAL",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-hmx5-qpq5-p643",
+          "severity": "CRITICAL",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/axios@0.21.4",
+      "file": "axios:0.21.4",
+      "highest": "HIGH",
+      "count": 23,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-pjwm-pj3p-43mv",
+          "severity": "HIGH",
+          "cvss": 8.600000381469727,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-43fc-jf86-j433",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-hfxv-24rg-xrqf",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-j5f8-grm9-p9fc",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-6chq-wfr3-2hj9",
+          "severity": "HIGH",
+          "cvss": 7.400000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-pf86-5x62-jrwf",
+          "severity": "HIGH",
+          "cvss": 7.400000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-pmwg-cvhr-8vh7",
+          "severity": "HIGH",
+          "cvss": 7.199999809265137,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-3g43-6gmg-66jw",
+          "severity": "HIGH",
+          "cvss": 7,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-jr5f-v2jv-69x6",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-p92q-9vqr-4j8v",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-62hf-57xw-28j9",
+          "severity": "MODERATE",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-m7pr-hjqh-92cm",
+          "severity": "MODERATE",
+          "cvss": 6.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-wf5p-g6vw-rhxx",
+          "severity": "MODERATE",
+          "cvss": 6.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-xx6v-rp6x-q39c",
+          "severity": "MODERATE",
+          "cvss": 5.400000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-5c9x-8gcm-mpgx",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-vf2m-468p-8v99",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-3p68-rc4w-qgx5",
+          "severity": "MODERATE",
+          "cvss": 4.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-898c-q2cr-xwhg",
+          "severity": "MODERATE",
+          "cvss": 4.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-fvcv-3m26-pcqx",
+          "severity": "MODERATE",
+          "cvss": 4.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-w9j2-pvgh-6h63",
+          "severity": "MODERATE",
+          "cvss": 4.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-7q8q-rj6j-mhjq",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-mmx7-hfxf-jppx",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-xhjh-pmcv-23jw",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/node-forge@1.4.0",
+      "file": "node-forge:1.4.0",
+      "highest": "HIGH",
+      "count": 21,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-6qrw-m8cv-hcxf",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-7wch-p9px-956x",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-86w9-cpqp-85rv",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-8hrf-8g6f-7xwp",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-hqq3-7jhf-c5jx",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-jc66-7q78-782g",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-rhr8-3pm8-cq29",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-5x38-2vff-x55p",
+          "severity": "HIGH",
+          "cvss": 7.400000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-525v-9gp9-w22h",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-5cwg-6vw7-rj6p",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-6cv4-p8m7-4r25",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-h46v-rmh6-fq4f",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-j8rw-jp99-435v",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-w4xr-hqv8-ch44",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-6wvx-3r32-xmcg",
+          "severity": "MODERATE",
+          "cvss": 4.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-2vgq-wchc-25w7",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-4487-j8r4-4g2f",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-4642-5mcj-2rqw",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-6889-vf6x-f3g5",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-9wg5-mj3p-v49q",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-h6cr-wjv9-3cpp",
+          "severity": "LOW",
+          "cvss": 2.9000000953674316,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:javascript/DOMPurify@3.3.2",
+      "file": "atlas-api.jar: swagger-ui-5.32.2.jar: swagger-ui-bundle.js",
+      "highest": "HIGH",
+      "count": 17,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-116803",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-65898",
+          "severity": "MEDIUM",
+          "cvss": 7.2,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49978",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49458",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49459",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41240",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65902",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65899",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65900",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65901",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65903",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-66010",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41238",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-41239",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-75838",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-109345",
+          "severity": "LOW",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-116802",
+          "severity": "LOW",
+          "cvss": null,
+          "source": "RETIREJS"
+        }
+      ]
+    },
+    {
+      "package": "pkg:javascript/DOMPurify@3.3.2",
+      "file": "atlas-api.jar: swagger-ui-5.32.2.jar: swagger-ui-es-bundle.js",
+      "highest": "HIGH",
+      "count": 17,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-116803",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-65898",
+          "severity": "MEDIUM",
+          "cvss": 7.2,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49978",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49458",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49459",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41240",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65902",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65899",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65900",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65901",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-65903",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-66010",
+          "severity": "MEDIUM",
+          "cvss": 6.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41238",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-41239",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-75838",
+          "severity": "MEDIUM",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-109345",
+          "severity": "LOW",
+          "cvss": null,
+          "source": "RETIREJS"
+        },
+        {
+          "id": "CVE-2026-116802",
+          "severity": "LOW",
+          "cvss": null,
+          "source": "RETIREJS"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.11.2",
+      "file": "atlas-api.jar: expo-server-sdk-1.1.0.jar (shaded: com.fasterxml.jackson.core:jackson-databind:2.11.2)",
+      "highest": "HIGH",
+      "count": 10,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-54512",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54513",
+          "severity": "HIGH",
+          "cvss": 8.1,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2020-36518",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2021-46877",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-42003",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2022-42004",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-50193",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54514",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54515",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-35116",
+          "severity": "MEDIUM",
+          "cvss": 4.7,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: detector-resources-support-0.33.0.jar",
+      "file": "atlas-api.jar: detector-resources-support-0.33.0.jar",
+      "highest": "HIGH",
+      "count": 9,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-43810",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-45142",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-47108",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41078",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-39882",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-40894",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41178",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44967",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: exporter-metrics-0.33.0.jar",
+      "file": "atlas-api.jar: exporter-metrics-0.33.0.jar",
+      "highest": "HIGH",
+      "count": 9,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-43810",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-45142",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-47108",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41078",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-39882",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-40894",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41178",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44967",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: shared-resourcemapping-0.33.0.jar",
+      "file": "atlas-api.jar: shared-resourcemapping-0.33.0.jar",
+      "highest": "HIGH",
+      "count": 9,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-43810",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-45142",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2023-47108",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41078",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-39882",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-40894",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41178",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-44967",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: opentelemetry-gcp-resources-1.37.0-alpha.jar",
+      "file": "atlas-api.jar: opentelemetry-gcp-resources-1.37.0-alpha.jar",
+      "highest": "HIGH",
+      "count": 6,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-29181",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-39883",
+          "severity": "HIGH",
+          "cvss": 7,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-24051",
+          "severity": "HIGH",
+          "cvss": 7,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-39882",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41178",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: opentelemetry-semconv-1.29.0-alpha.jar",
+      "file": "atlas-api.jar: opentelemetry-semconv-1.29.0-alpha.jar",
+      "highest": "HIGH",
+      "count": 5,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-39883",
+          "severity": "HIGH",
+          "cvss": 7,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-24051",
+          "severity": "HIGH",
+          "cvss": 7,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-39882",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-41178",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/postcss@7.0.39",
+      "file": "postcss:7.0.39",
+      "highest": "HIGH",
+      "count": 5,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-6g55-p6wh-862q",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-r28c-9q8g-f849",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-qx2v-qp2m-jg93",
+          "severity": "MODERATE",
+          "cvss": 6.099999904632568,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-7fh5-64p2-3v2j",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-fxqj-rqcc-2cmp",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/brace-expansion@2.1.4",
+      "file": "brace-expansion:2.1.4",
+      "highest": "HIGH",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-6j4f-fj2g-mc7p",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-qhr7-859c-m2p7",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-q2hr-2g5m-vwhr",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/follow-redirects@1.16.0",
+      "file": "follow-redirects:1.16.0",
+      "highest": "HIGH",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-mrwp-f3q8-3g9p",
+          "severity": "HIGH",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-8r9p-f939-6h3c",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-q3jh-wrc6-jgq8",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/launch-editor@2.14.1",
+      "file": "launch-editor:2.14.1",
+      "highest": "HIGH",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-587h-7wmj-h5pm",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-698v-4r3x-3vcv",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-r825-w8mm-5pxw",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/svgo@1.3.2",
+      "file": "svgo:1.3.2",
+      "highest": "HIGH",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-2p49-hgcm-8545",
+          "severity": "HIGH",
+          "cvss": 8.199999809265137,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-w27v-7q3p-w38r",
+          "severity": "HIGH",
+          "cvss": 8.199999809265137,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-4vpr-x523-8j87",
+          "severity": "MODERATE",
+          "cvss": 6.099999904632568,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.3.6",
+      "file": "atlas-api.jar: httpcore5-5.3.6.jar",
+      "highest": "HIGH",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-54399",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-54428",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/decode-uri-component@0.2.2",
+      "file": "decode-uri-component:0.2.2",
+      "highest": "HIGH",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-qr28-fpjm-wq7f",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-vcc3-ghjq-m6fr",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/serialize-javascript@4.0.0",
+      "file": "serialize-javascript:4.0.0",
+      "highest": "HIGH",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-5c6j-r48x-rmvq",
+          "severity": "HIGH",
+          "cvss": 8.100000381469727,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-m5mm-p8h7-m29v",
+          "severity": "LOW",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/xlsx@0.18.5",
+      "file": "xlsx:0.18.5",
+      "highest": "HIGH",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-4r6h-8v6p-xvw6",
+          "severity": "HIGH",
+          "cvss": 7.800000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-5pgg-2g8v-p4x9",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: postgresql-42.7.11.jar",
+      "file": "atlas-api.jar: postgresql-42.7.11.jar",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-54291",
+          "severity": "HIGH",
+          "cvss": 5.9,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: protobuf-java-4.33.2.jar",
+      "file": "atlas-api.jar: protobuf-java-4.33.2.jar",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-0994",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: spring-security-core-6.5.11.jar",
+      "file": "atlas-api.jar: spring-security-core-6.5.11.jar",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2018-1258",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: spring-security-ldap-6.5.11.jar",
+      "file": "atlas-api.jar: spring-security-ldap-6.5.11.jar",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2018-1258",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: spring-security-oauth2-core-6.5.11.jar",
+      "file": "atlas-api.jar: spring-security-oauth2-core-6.5.11.jar",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2018-1258",
+          "severity": "HIGH",
+          "cvss": 8.8,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/body-parser@1.20.6",
+      "file": "body-parser:1.20.6",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-27r3-jxmh-p828",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/compression@1.8.1",
+      "file": "compression:1.8.1",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-vc2v-76pw-4v95",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/d3-color@1.4.1",
+      "file": "d3-color:1.4.1",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-36jr-mh4h-2g58",
+          "severity": "HIGH",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/js-yaml@3.15.1",
+      "file": "js-yaml:3.15.1",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-2883-xcg3-v3hh",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/nth-check@1.0.2",
+      "file": "nth-check:1.0.2",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-rp65-9cf3-cjxr",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/source-map-js@1.2.1",
+      "file": "source-map-js:1.2.1",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-68fv-2mgg-jv7q",
+          "severity": "HIGH",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/underscore@1.13.6",
+      "file": "underscore:1.13.6",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-qpx9-hpmf-5gmw",
+          "severity": "HIGH",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/webpack-dev-middleware@5.3.4",
+      "file": "webpack-dev-middleware:5.3.4",
+      "highest": "HIGH",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-g84c-rxfj-3j2c",
+          "severity": "HIGH",
+          "cvss": 7.400000095367432,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/webpack-dev-server@4.15.2",
+      "file": "webpack-dev-server:4.15.2",
+      "highest": "MODERATE",
+      "count": 6,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-9jgg-88mc-972h",
+          "severity": "MODERATE",
+          "cvss": 6.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-4v9v-hfq4-rm2v",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-79cf-xcqc-c78w",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-m28w-2pqf-7qgj",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-mx8g-39q3-5c79",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-f5vj-f2hx-8m93",
+          "severity": "MODERATE",
+          "cvss": 4.699999809265137,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/org.apache.logging.log4j/log4j-api@2.24.3",
+      "file": "atlas-api.jar: log4j-api-2.24.3.jar",
+      "highest": "MEDIUM",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-34479",
+          "severity": "MEDIUM",
+          "cvss": 7.5,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-34477",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        },
+        {
+          "id": "CVE-2026-49844",
+          "severity": "MEDIUM",
+          "cvss": 5.9,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/fast-xml-parser@3.19.0",
+      "file": "fast-xml-parser:3.19.0",
+      "highest": "MODERATE",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-x3cc-x39p-42qx",
+          "severity": "MODERATE",
+          "cvss": 6.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-gh4j-gqv2-49f6",
+          "severity": "MODERATE",
+          "cvss": 6.099999904632568,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-474x-hrwr-fgx4",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/qs@6.15.3",
+      "file": "qs:6.15.3",
+      "highest": "MODERATE",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-4mjr-xmp4-gh2g",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-6pq8-jhm2-2vcw",
+          "severity": "MODERATE",
+          "cvss": 5.300000190734863,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-x5fp-wj9c-mxmx",
+          "severity": "MODERATE",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/react-router@6.3.0",
+      "file": "react-router:6.3.0",
+      "highest": "MODERATE",
+      "count": 2,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-9jcx-v3wj-wh4m",
+          "severity": "MODERATE",
+          "cvss": 6.5,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-wrjc-x8rr-h8h6",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/org.apache.commons/commons-lang3@3.17.0",
+      "file": "atlas-api.jar: commons-lang3-3.17.0.jar",
+      "highest": "MEDIUM",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2025-48924",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/org.apache.commons/commons-lang3@3.10",
+      "file": "atlas-api.jar: expo-server-sdk-1.1.0.jar (shaded: org.apache.commons:commons-lang3:3.10)",
+      "highest": "MEDIUM",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2025-48924",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.4",
+      "file": "atlas-api.jar: jackson-databind-2.21.4.jar",
+      "highest": "MEDIUM",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-54515",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "atlas-api.jar: opentelemetry-api-1.49.0.jar",
+      "file": "atlas-api.jar: opentelemetry-api-1.49.0.jar",
+      "highest": "MEDIUM",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-54285",
+          "severity": "MEDIUM",
+          "cvss": 5.3,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:maven/org.springframework.data/spring-data-jpa@3.5.13",
+      "file": "atlas-api.jar: spring-data-jpa-3.5.13.jar",
+      "highest": "MEDIUM",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-47834",
+          "severity": "MEDIUM",
+          "cvss": 6.5,
+          "source": "NVD"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/colord@2.9.3",
+      "file": "colord:2.9.3",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-2wm5-q62r-hmrv",
+          "severity": "MODERATE",
+          "cvss": null,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/i18next@21.10.0",
+      "file": "i18next:21.10.0",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-6jcc-5g8w-32mx",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/pbkdf2@3.1.6",
+      "file": "pbkdf2:3.1.6",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-477h-4r7f-fvrx",
+          "severity": "MODERATE",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/postcss-selector-parser@6.1.4",
+      "file": "postcss-selector-parser:6.1.4",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-rj75-hqrm-r3gf",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/prismjs@1.27.0",
+      "file": "prismjs:1.27.0",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-x7hr-w5r2-h6wg",
+          "severity": "MODERATE",
+          "cvss": 4.900000095367432,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/quill@1.3.7",
+      "file": "quill:1.3.7",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-4943-9vgg-gr5r",
+          "severity": "MODERATE",
+          "cvss": 4.199999809265137,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/serialize-javascript@6.0.2",
+      "file": "serialize-javascript:6.0.2",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-qj8w-gfj5-8c6v",
+          "severity": "MODERATE",
+          "cvss": 5.900000095367432,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/uuid@8.3.2",
+      "file": "uuid:8.3.2",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-w5hq-g745-h8pq",
+          "severity": "MODERATE",
+          "cvss": 7.5,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/yaml@2.3.1",
+      "file": "yaml:2.3.1",
+      "highest": "MODERATE",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-48c2-rrv3-qjmp",
+          "severity": "MODERATE",
+          "cvss": 4.300000190734863,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/i18next-http-backend@3.0.6",
+      "file": "i18next-http-backend:3.0.6",
+      "highest": "LOW",
+      "count": 3,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-3cmx-xjww-583x",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-xvq9-wjp8-hwqf",
+          "severity": "LOW",
+          "cvss": 3.700000047683716,
+          "source": "NPM"
+        },
+        {
+          "id": "GHSA-9jhj-wvmw-cfx5",
+          "severity": "LOW",
+          "cvss": 3.0999999046325684,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/%40tootallnate%2Fonce@1.1.2",
+      "file": "@tootallnate/once:1.1.2",
+      "highest": "LOW",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-vpq2-c234-7xj6",
+          "severity": "LOW",
+          "cvss": 3.299999952316284,
+          "source": "NPM"
+        }
+      ]
+    },
+    {
+      "package": "pkg:npm/elliptic@6.6.1",
+      "file": "elliptic:6.6.1",
+      "highest": "LOW",
+      "count": 1,
+      "vulnerabilities": [
+        {
+          "id": "GHSA-848j-6mx2-7j84",
+          "severity": "LOW",
+          "cvss": 5.599999904632568,
+          "source": "NPM"
+        }
+      ]
+    }
+  ]
+}

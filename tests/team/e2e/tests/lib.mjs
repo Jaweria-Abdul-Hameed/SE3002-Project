@@ -33,9 +33,37 @@ export async function apiAs(user, method, path, body) {
 }
 // Kept for the spec files' beforeAll; sessions survive a reset, so nothing needs clearing.
 export function clearTokens() {}
+// After a logout the server revokes the user's tokens, so the next use signs in again.
+export function forgetSession(user) { delete sessions[user]; }
+export async function userId(user) {
+  return (await apiAs(user, 'GET', '/auth/me')).body.id;
+}
+
+// A call made by the web app itself: fetch() inside the page, with the session the app keeps in
+// localStorage (none when signed out). This is how a user could send a request the UI does not offer.
+export async function callFromApp(page, method, path, body) {
+  return page.evaluate(async ([m, p, b]) => {
+    const token = localStorage.getItem('accessToken');
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const r = await fetch(`/api${p}`, { method: m, headers, body: b === undefined ? undefined : JSON.stringify(b) });
+    const text = await r.text();
+    let json;
+    try { json = JSON.parse(text); } catch { json = text; }
+    return { status: r.status, body: json };
+  }, [method, path, body]);
+}
 
 // ---- UI ----------------------------------------------------------------------------------------
+// Under the ZAP proxy (Section 4) the live-notification channel /api/ws is blocked. ZAP buffers streaming
+// responses, so SockJS falls back to polling, and those anonymous polls use up the per-IP limit of 20
+// anonymous calls a minute. Notifications are not part of W1 or W2.
+export async function blockLiveUpdatesUnderZap(page) {
+  if (process.env.ZAP_PROXY) await page.route('**/api/ws/**', (r) => r.abort());
+}
+
 export async function login(page, user) {
+  await blockLiveUpdatesUnderZap(page);
   const { accessToken, refreshToken } = await session(user);
   // The app reads its session from localStorage (frontend/src/contexts/JWTAuthContext.tsx).
   await page.addInitScript(([a, r]) => {

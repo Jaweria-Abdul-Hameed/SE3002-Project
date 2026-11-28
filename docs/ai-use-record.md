@@ -19,7 +19,7 @@ A copy is kept outside the repository by Jaweria. The "Prompt" column refers to 
 |---|---|---|---|
 | S0 | `41f7207e-26d8-452e-ac94-7be5ad715858.jsonl` | 2026-11-25 | Audit of an earlier candidate system (NEMO) that we dropped |
 | S1 | `6ce2c12b-0936-4022-b21e-7009dbdcd145.jsonl` | 2026-11-25 | First suitability check of Atlas CMMS, plus the draft analysis and licence questions later pasted into S2 |
-| S2 | `78530597-e3ae-4bf7-8621-2d999d3cb9a4.jsonl` | 2026-11-25 to 2026-11-27 | Main session: everything from repository selection onwards |
+| S2 | `78530597-e3ae-4bf7-8621-2d999d3cb9a4.jsonl` | 2026-11-25 to 2026-11-28 | Main session: everything from repository selection onwards |
 
 ## Record
 
@@ -55,6 +55,7 @@ A copy is kept outside the repository by Jaweria. The "Prompt" column refers to 
 | 28 | 2026-11-28 | Jaweria | Section 2.8 (part 1): surviving-mutant analysis, stronger tests, mutation threshold | `docs/section-2-8-mutation-and-ci.md` (44 survivors classified: 35 weak assertion, 9 missing test, 0 equivalent; quality-gate thresholds justified); stronger side-effect assertions plus 9 new checks (sanitiser, `em.refresh`, webhooks, portal company); `mutationThreshold` 80 (EX-3) | The stronger assertions were the AI's first version from step 2.3, kept aside so that 2.3 could show the survivors honestly. The AI checked candidate equivalent mutants (#14, #24, #25, #43) and found each observable. Result: 113/113 killed (100 %), coverage still 100 %. Jaweria can explain why coverage stayed at 100 % while the score went from 61 % to 100 %. | Jaweria: pending | S2 |
 | 29 | 2026-11-28 | Jaweria, Mohsin | Section 2.8 (part 2) and wrap-up: fix PR, blocked PR, weekly report | PR #23 (test-first commit, then the fix in `RequestService.approveInternal`); PR #24 (a 'simplification' that drops the Limited Admin from BR-1); `docs/section-2-9-weekly-progress-report.md` (Mohsin); test-plan change log | The AI pushed the test commit alone and waited for that CI run to finish red before pushing the fix, so the 'fails before' run was not cancelled. Both outcomes and run links are recorded from the real CI logs. PR #24 is kept unmerged as evidence. Jaweria can explain the fix and why the blocked change is a regression. | Jaweria: pending; Mohsin: pending | S2 |
 | 30 | 2026-11-28 | Aun | Section 3: usability and accessibility | `tests/team/e2e/tests/usability.spec.mjs` (US-W1 keyboard only, US-W2 rule rejection then correction); `tests/team/e2e/tests/a11y-axe.spec.mjs` and `a11y/lighthouse-flow.mjs` (6 key screens, signed in); fix of the request-details screen (aria-labels, region landmark, primary colour 5.15:1, priority-chip contrast bug, zoom enabled); `docs/section-3-usability-accessibility.md`; reports in `docs/evidence/a11y/before|after` | The AI measured the real tab order and the contrast ratios before choosing the fixes, and found that the priority chip derived its text colour from unrelated theme colours. During the rebuild, Docker Desktop hung (about 1.5 GB of RAM free). Jaweria restarted it, and the AI then rebuilt only the frontend. Result: KS2 axe violations 4 rules → 0; Lighthouse accessibility 89 → 100. Aun re-runs the tools himself for the report and takes his own screenshots. | Aun: pending | S2 |
+| 31 | 2026-11-28 | Aun | Section 4: defensive security assessment | `tests/team/e2e/security/access-matrix.mjs` and `tests/security-access.spec.mjs` (8 access decisions AC-01..08 and 3 control checks SC-1..3, each recording role, action, expected, observed and evidence); `tests/team/security/zap-passive.mjs` (ZAP 2.17.0 in safe mode as the browser's proxy while UC-1, UC-2, UC-3 and the access checks run); `tests/team/security/dependency-check.mjs` (OWASP Dependency-Check 13.0.0 on the API JAR and the frontend lock file); CI steps and the `dependency-audit` job; `docs/section-4-security.md`; risk PR-13 added and PR-10 raised; traceability rows | Every expected decision was taken from the code (`RequestService`, `Request.canBe…By`, `Helper.java` roles) and probed through the API before the tests were written. The AI first listed the Limited Admin as allowed to submit; the role definition showed it is not, and the matrix was corrected. Two run problems were diagnosed rather than worked around: the 401 check got 429 (the per-IP anonymous limit), and under ZAP the SockJS channel fell back to polling and used up that limit. Dependency-Check 13.0.0 failed against the NVD API without a key, so the official NVD data feeds are used. Each CVE match was checked against its version range and how Atlas uses the library. Five matches were rejected as false positives, and the shaded Netty version was read from the JAR. The JWT key was compared by hash only and no token was forged (passive rules). Aun re-runs the three tools and takes his own screenshots. | Aun: pending | S2 |
 
 ## Not used
 
@@ -324,3 +325,19 @@ Prompts not tied to any row (for example, git housekeeping) are not listed here.
 **S2-44** · 2026-11-28 09:24 UTC
 
 > how about we complete section 2 -- and then from start to end you tell me what i need to do -- like ss and the other things like drawing the things by hand or what not
+
+### Rows 24–29 — Sections 2.4 to 2.9
+
+- Same prompt as **S2-44** above.
+
+### Row 30 — Section 3: usability and accessibility
+
+**S2-47** · 2026-11-28 13:29 UTC
+
+> can we do section 3 first -- before i do any of this -- and then you give me a lsit of section 2 and section 3 what needs to be done and all the ss with their links so i can take them
+
+### Row 31 — Section 4: defensive security assessment
+
+**S2-49** · 2026-11-28 16:19 UTC
+
+> can we do section 4 first -- before i do any of this -- and then you give me a lsit of section 2 and section 3 and section 4 what needs to be done and all the ss with their links so i can take them

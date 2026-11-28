@@ -25,9 +25,10 @@ Where a risk was already observed on the baseline (Section 1), its likelihood is
 | PR-7 | A requester reads another requester's request | FR-04, `Request.java:74` | 2 | 4 | **8** | Medium | Access matrix (Playwright) and API negative tests. |
 | PR-8 | A failed approval leaves partial state (a work order without a linked request, or the reverse) | FR-10 read-back; `@Transactional` on approve | 2 | 4 | **8** | Medium | Failure-and-recovery test with a test double (Section 5). Read back after a refused approval. |
 | PR-9 | Client mistakes return 500 instead of 4xx (missing `reason`, 6th paid user) | Section 1, A-4 | 5 | 2 | **10** | Medium | API negative tests. Reported as endpoint weaknesses. |
-| PR-10 | Known-vulnerable third-party packages | npm audit (frontend): 3 critical, 48 high | 4 | 4 | **16** | High | Dependency audit (OWASP Dependency-Check for the API, npm audit for the frontend). Findings with component, impact and fix. |
+| PR-10 | Known-vulnerable third-party packages | npm audit (frontend): 3 critical, 48 high. **Section 4:** Dependency-Check found 69 of 263 dependencies with known CVEs (SEC-3, DEP-1..8); L raised 4 → 5 | 5 | 4 | **20** | High | Dependency audit (OWASP Dependency-Check for the API, npm audit for the frontend). Findings with component, impact and fix. |
 | PR-11 | The request and work-order screens have accessibility barriers | axe: unnamed buttons, contrast failures | 4 | 3 | **12** | Medium | Lighthouse and axe on the key screens. Fix one screen and compare before and after. Keyboard-navigation test. |
 | PR-12 | Submitting a request is slow or fails under concurrent use | k6 feasibility: p95 96 ms at 5 users | 1 | 3 | **3** | Low | k6 at 1 and 5 users, two runs each (Section 5). |
+| PR-13 | A session token is forged or stolen (sample JWT key in use, tokens readable by page scripts, CSP allows inline scripts, any origin allowed) | Section 4: C4, C8; SEC-1, SEC-2, SEC-4 | 3 | 5 | **15** | High | Session and header checks through the app (SC-1..SC-3), ZAP passive scan, configuration and source review (Section 4). Added 2026-11-28. |
 
 ## Project risks
 
@@ -42,9 +43,9 @@ Where a risk was already observed on the baseline (Section 1), its likelihood is
 
 | L \ I | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| **5** | | PR-9 | PR-3, PR-4 | PR-1 | |
-| **4** | | | PR-11, PJ-3 | PR-10 | PJ-1 |
-| **3** | | PJ-4 | | | PJ-2 |
+| **5** | | PR-9 | PR-3, PR-4 | PR-1, PR-10 | |
+| **4** | | | PR-11, PJ-3 | | PJ-1 |
+| **3** | | PJ-4 | | | PJ-2, PR-13 |
 | **2** | | | | PR-5, PR-6, PR-7, PR-8 | PR-2 |
 | **1** | | | PR-12 | | |
 
