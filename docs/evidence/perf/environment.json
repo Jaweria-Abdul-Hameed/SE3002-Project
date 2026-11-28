@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-28T18:10:00.723Z",
+  "build": {
+    "gitCommit": "617f228378a703578887df932f1ca2c0ca137bc7",
+    "apiImage": "sha256:7d0eb00e8c3235e08c9e004e6db8ce9ee550c943b844865ce690bde1250f4c1a",
+    "frontendImage": "sha256:9427ab340aac55bc90f79eecd9ebc1cee4b645734b2fe10e784c2137cfb01543",
+    "database": "postgres:16-alpine"
+  },
+  "machine": {
+    "os": "Windows_NT 10.0.26300 (win32 x64)",
+    "cpu": "Intel(R) Core(TM) 9 270H",
+    "logicalCores": 20,
+    "ramGiB": 15.6,
+    "dockerServer": "29.9.3",
+    "dockerMemoryGiB": 7.6,
+    "dockerCpus": 20
+  },
+  "tools": {
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "node": "v26.13.1"
+  },
+  "workload": {
+    "operation": "POST /api/requests (W1 submit)",
+    "rampSeconds": 10,
+    "holdSeconds": 70,
+    "thinkSeconds": 1,
+    "startingData": "reset + seed (tests/team/env/reset.mjs) + 5 k6 requesters, before every run"
+  }
+}
