@@ -7,7 +7,7 @@ ID prefixes:
 - `API` = API test;
 - `UC` = Playwright use case;
 - `AC` / `SC` = Section 4 access-matrix check / security-control check (`security-access.spec.mjs`);
-- `PERF` = k6.
+- `PERF-<users>-<run>` = k6 run; `REC` = failure-and-recovery test.
 
 | Req | Rule | Risk | Unit | API | E2E / other | Status |
 |---|---|---|---|---|---|---|
@@ -20,12 +20,13 @@ ID prefixes:
 | FR-07 only SETTINGS or Limited Admin decide | BR-1 | PR-2 | UT-BR1-01..08, UT-CAN-P2, P3 | API-BR1-01..03 (a/b) | UC2-A1, UC2-E1, UC3-A1, UC6-M, AC-02, AC-03, AC-06, AC-07 | pass |
 | FR-08 reject needs a reason | BR-4 | PR-9 | UT-CAN-P1, P6, P7 | rejectRequest reason.01–07 | UC3-M, UC3-E1, UC3-E2, UC6-A1 | pass; W8 (missing reason → 500) |
 | FR-09 approved request is final | BR-2 | PR-5 | UT-APP-02, UT-CAN-P5, UT-PAT-02 | ST-04, ST-05, ST-06, REP-01 | UC5-E2, UC6-E2 | fail: D6 race (known) |
-| FR-10 30-work-order limit; request stays pending | BR-3 | PR-6, PR-8 | UT-BR3-01..04, UT-APP-04 | API-BR3-01..03 | UC2-E2 | pass |
+| FR-10 30-work-order limit; request stays pending | BR-3 | PR-6, PR-8 | UT-BR3-01..04, UT-APP-04 | API-BR3-01..03 | UC2-E2; REC-1 (failure and recovery, Section 5) | pass |
 | FR-11 unknown request → 404 | — | — | UT-APP-03, UT-CAN-P4, UT-PAT-04, UT-GET-03 | path id cases (404 observed) | — | pass |
 | FR-12 rejected request cannot be approved | BR-2 | PR-1 | UT-APP-12 (records D1) | ST-07 | — (UI hides the buttons; API only) | fail: D1 (known) |
 | NFR-S1 signed-out access denied | — | PR-2 | — | — | AC-08 | pass |
 | NFR-S2 session ends on logout; token storage; security headers | — | PR-13 | — | — | SC-1, SC-2, SC-3; ZAP passive scan | pass (SC-2); weaknesses SEC-1, SEC-2, SEC-4..6 recorded |
 | NFR-S3 no known-vulnerable components | — | PR-10 | — | — | Dependency-Check (CI job `dependency-audit`) | fail: SEC-3 (69 of 263 dependencies) |
+| NFR-P1 W1 submit under 1 and 5 users within limits (EX-4) | — | PR-12 | — | — | PERF-1-1, PERF-1-2, PERF-5-1, PERF-5-2 (k6) | pass (p95 ≤ 89.4 ms, 0 % failed) |
 
 **Requirements coverage:** 12 / 12 requirements have at least one executed test (100 %) after step 2.5;
 10 / 12 are also covered by a browser use case after step 2.6. FR-11 and FR-12 cannot be reached from the UI.
@@ -34,4 +35,4 @@ and FR-12 (D1).
 
 **Security rows (Section 4):** NFR-S1 to NFR-S3 come from the brief's security section, not from FR-01..FR-12.
 All 8 access decisions (AC-01..AC-08) match the access matrix (EX-5 met). NFR-S3 fails on known-vulnerable
-components (SEC-3).
+components (SEC-3). NFR-P1 (Section 5) passes in all four k6 runs.
