@@ -105,15 +105,15 @@ and EX-4**.
 
 ## 2.2.8 Estimation (three-point, hours)
 
-E = (O + 4M + P) / 6. Actual effort is filled in from commit and session times at the end.
+E = (O + 4M + P) / 6. Actual effort comes from the commit and session times (approximate; variance explained in §6.5).
 
 | Area | Optimistic | Most likely | Pessimistic | Estimate E | Actual |
 |---|---|---|---|---|---|
-| (1) SonarQube, unit, mutation, CI | 6 | 9 | 14 | 9.3 | _end_ |
-| (2) OpenAPI, generator, API tests | 3 | 5 | 8 | 5.2 | _end_ |
-| (3) Use cases, usability, security, performance | 5 | 7 | 11 | 7.3 | _end_ |
-| Shared management (plan, risks, defects, reports) | 3 | 4 | 7 | 4.3 | _end_ |
-| **Total** | 17 | 25 | 40 | **26.2** | |
+| (1) SonarQube, unit, mutation, CI | 6 | 9 | 14 | 9.3 | 7.0 |
+| (2) OpenAPI, generator, API tests | 3 | 5 | 8 | 5.2 | 3.0 |
+| (3) Use cases, usability, security, performance | 5 | 7 | 11 | 7.3 | 8.0 |
+| Shared management (plan, risks, defects, reports) | 3 | 4 | 7 | 4.3 | 5.0 |
+| **Total** | 17 | 25 | 40 | **26.2** | **23.0** |
 
 ## 2.2.9 Related documents
 
@@ -129,3 +129,4 @@ E = (O + 4M + P) / 6. Actual effort is filled in from commit and session times a
 | 2026-11-28 | Schedule re-planned: steps 2.3–2.8 done on 28 Nov (about 19 h late); Sections 3–5 moved to the evening and night of 28 Nov (weekly report §1). |
 | 2026-11-28 | Approach additions: reset before every suite; client-side rate limiting; browser tests sign in once through the API; known-defect policy (`todo` and expected failure). |
 | 2026-11-28 | Exit-criteria status: EX-2 met (100 % / 100 %); EX-3 met (mutation score 100 % ≥ 80 %); EX-1 not yet met (D4 and D5 still fail from Rejected; D1 fixed). |
+| 2026-11-29 | Final status (§6.2): all five exit criteria met. EX-1 is met because all 9 state-transition cases ran and the two that still fail (ST-08 → D4, ST-09 → D5) are triaged issues, which the criterion allows. `system-tests` made a required check. Estimation actuals filled in (§2.2.8). |
