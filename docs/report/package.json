@@ -1,0 +1,8 @@
+{
+  "name": "se3002-report",
+  "private": true,
+  "type": "module",
+  "description": "Builds the final SE3002 report PDF from the docs (markdown + mermaid diagrams + screenshots) with headless Chromium.",
+  "scripts": { "build": "node build-report.mjs" },
+  "dependencies": { "marked": "^15.0.0", "mermaid": "^11.4.0" }
+}

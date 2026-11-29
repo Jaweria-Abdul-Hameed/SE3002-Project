@@ -100,16 +100,19 @@ webhooks fire. That is exactly the gap mutation testing exposes and coverage doe
 ## 2.8.4 Quality gate (`.github/workflows/quality-gate.yml`)
 
 The gate runs on every pull request to `main` and on every push to `main`. Branch protection on `main`
-requires a pull request with the `tests` and `sonarqube` checks passing, and it applies to admins too.
+requires a pull request with the `tests`, `sonarqube` and `system-tests` checks passing, and it applies to
+admins too. (`system-tests` was added to the required checks on 29 Nov, so failing API or browser tests
+block a merge, not only a deployment.)
 
 | Job | What it enforces | Threshold | Justification |
 |---|---|---|---|
-| `tests` | Our 52 unit tests | all pass | — |
+| `tests` | Our 52 unit tests, the 9 tests of our PIT operators, and the failure-and-recovery test (Section 5) | all pass | — |
 | `tests` | EX-2: line and branch coverage of every in-scope method (`check-coverage.mjs`) | **100 %** | The brief requires 100 % of server-side business logic. The scope is fixed in §1.7, so 100 % is achievable and was reached. |
 | `tests` | EX-3: PIT mutation score on in-scope methods (`mutationThreshold`) | **≥ 80 %** | The current score is 100 %. 80 % leaves room for future equivalent mutants (which cannot be killed) and is the usual industrial target. A drop below 80 % means assertions have weakened. |
 | `sonarqube` | Our quality gate on the in-scope files, with our coverage imported | Security rating ≤ D, Reliability rating ≤ C | No regression from the measured in-scope baseline (RequestController D: 9 mass-assignment findings; services C). Each CI run uses a fresh SonarQube container, so "new code" conditions never apply and overall conditions are used. |
-| `system-tests` | API suites (EP/BVA, rules, states, BR-3) and 30 Playwright flows against the whole system | all pass; known defects reported as `todo` / expected failure | Every new regression fails. A known defect fails only if its behaviour changes, which forces an update to `known-defects.mjs`. |
+| `system-tests` | API suites (115 tests: EP/BVA, rules, states, BR-3) and 49 Playwright tests (30 use-case flows, 2 usability, 6 axe, 11 security) against the whole system, plus the ZAP passive scan | all pass; known defects reported as `todo` / expected failure | Every new regression fails. A known defect fails only if its behaviour changes, which forces an update to `known-defects.mjs`. |
 | `deploy` | Publishes the API image to GHCR | runs only on `main`, only after `tests`, `sonarqube` and `system-tests` pass | "Block merge and deployment on failures" |
+| `dependency-audit`, `performance` | OWASP Dependency-Check and the k6 runs | report only | Their results are evidence for Sections 4 and 5. They depend on outside data (NVD) and on runner speed, so they do not gate a merge. |
 
 **No escape hatches:** there is no `continue-on-error` and no `|| true` anywhere in the workflow.
 `if: always()` is used only on the steps that upload reports, so the evidence is kept when a job fails.

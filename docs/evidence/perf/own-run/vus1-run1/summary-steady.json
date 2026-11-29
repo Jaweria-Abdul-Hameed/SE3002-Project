@@ -1,0 +1,29 @@
+{
+  "vus": 1,
+  "rampSeconds": 10,
+  "holdSeconds": 70,
+  "thinkSeconds": 1,
+  "p95LimitMs": 300,
+  "failureLimitPercent": 1,
+  "requests": 68,
+  "requestsPerSecond": 0.9714285714285714,
+  "p95Ms": 41.92104,
+  "medianMs": 31.27535,
+  "maxMs": 94.0142,
+  "failedPercent": 0,
+  "checksPassedPercent": 100,
+  "thresholds": {
+    "checks{phase:steady}": {
+      "rate>=0.99": true
+    },
+    "http_req_failed{phase:steady}": {
+      "rate<0.01": true
+    },
+    "http_req_duration{phase:steady}": {
+      "p(95)<=300": true
+    },
+    "http_reqs{phase:steady}": {
+      "count>0": true
+    }
+  }
+}
