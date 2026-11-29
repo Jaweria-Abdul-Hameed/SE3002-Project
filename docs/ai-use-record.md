@@ -67,9 +67,9 @@ A copy is kept outside the repository by Jaweria. The "Prompt" column refers to 
 
 ## Prompts by row
 
-These are the prompts behind each row, quoted as typed (typos kept). Where part of a prompt is not about the row, it is left out and marked […]. Email addresses are redacted because the repository is public.
+These are the prompts behind each row, quoted as typed (typos kept). Email addresses are redacted because the repository is public.
 Long pasted blocks are summarised, except the teacher's announcement, which is quoted in full. A prompt that served several rows is quoted once; later rows refer back to it.
-Prompts not tied to any row (for example, git housekeeping) are not listed here. Every prompt, and every reply, is kept in the session transcripts named under "Prompts" above.
+Every prompt, and every reply, is kept in the session transcripts named under "Prompts" above.
 
 ### Row 1 — Earlier candidate system (NEMO)
 
