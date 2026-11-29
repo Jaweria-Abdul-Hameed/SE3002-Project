@@ -114,25 +114,50 @@ independently decides it. All three are reachable and tested (UT-BR1-*, API-BR1-
       + heading('Hand-drawn control-flow graph and calculation') + shots('evidence/sonar', [39]) },
   ],
   'section-2-2-test-plan.md': [
-    { before: '## 2.2.8', html: heading('Diagram: schedule') + mermaid(`
+    { before: '## 2.2.8', html: heading('Diagram: schedule, planned against actual') + mermaid(`
 gantt
     dateFormat YYYY-MM-DD HH:mm
     axisFormat %d %b %H:%M
-    section Area 1 (Jaweria)
-    2.1 SonarQube, CC, CI skeleton :a1, 2026-11-27 17:00, 1h
-    2.3 unit tests, PIT in CI     :a2, 2026-11-27 18:30, 90m
-    2.8 mutation, fix and blocked PR :a3, 2026-11-27 22:30, 1h
-    section Area 2 (Mohsin)
-    2.4 OpenAPI and generator, 2.5 API tests :b1, 2026-11-27 20:00, 90m
-    2.7 defects and RCA           :b2, 2026-11-27 22:30, 1h
-    section Area 3 (Aun)
-    Section 3 usability and accessibility :c1, 2026-11-27 23:30, 1h
-    Section 4 security            :c2, 2026-11-28 00:30, 1h
-    Section 5 performance and recovery :c3, 2026-11-28 01:30, 90m
-    section All
-    2.2 plan, risks, traceability :d1, 2026-11-27 18:00, 30m
-    2.6 use cases and Playwright  :d2, 2026-11-27 21:30, 1h
-    Completion report, PDF, zip   :d3, 2026-11-29 12:00, 6h`, 'Figure: planned schedule (actual effort in §6.5)') },
+    section Planned
+    2.1 Sonar, CC, CI skeleton    :p1, 2026-11-27 17:00, 1h
+    2.2 plan, risks, traceability :p2, 2026-11-27 18:00, 30m
+    2.3 unit tests, PIT in CI     :p3, 2026-11-27 18:30, 90m
+    2.4 and 2.5 OpenAPI, API tests :p4, 2026-11-27 20:00, 90m
+    2.6 use cases, Playwright     :p5, 2026-11-27 21:30, 1h
+    2.7 defects, 2.8 mutation, PRs :p6, 2026-11-27 22:30, 1h
+    S3 usability and accessibility :p7, 2026-11-27 23:30, 1h
+    S4 security :p8, 2026-11-28 00:30, 1h
+    S5 performance and recovery :p9, 2026-11-28 01:30, 90m
+    section Actual
+    2.1 Sonar, CC, CI skeleton    :done, r1, 2026-11-27 16:42, 60m
+    2.2 plan, risks, traceability :done, r2, 2026-11-27 17:15, 15m
+    2.3 unit tests, PIT in CI     :done, r3, 2026-11-28 14:25, 40m
+    2.4 and 2.5 OpenAPI, API tests :done, r4, 2026-11-28 15:05, 32m
+    2.6 use cases, Playwright     :done, r5, 2026-11-28 15:40, 22m
+    2.7 defects, 2.8 mutation, PRs :done, r6, 2026-11-28 16:00, 45m
+    S3 usability and accessibility :crit, r7, 2026-11-28 18:29, 71m
+    S4 security :crit, r8, 2026-11-28 21:19, 72m
+    S5 performance and recovery :crit, r9, 2026-11-28 22:40, 60m
+    Screenshots, drawings, reviews :done, r10, 2026-11-29 13:15, 270m
+    S6 report, PDF and zip :done, r11, 2026-11-29 17:55, 150m`, 'Figure: planned (top) against actual (bottom) times in PKT; Sections 3–5 highlighted. Actual effort in hours is compared with the estimate in §6.5.')
+      + `
+
+<div class="note">
+
+**Observations: planned against actual.**
+
+- **Section 2 started on time and then slipped by about 19 hours.** Sections 2.1 and 2.2 started *earlier* than planned on 27 November (16:42 instead of 17:00), and the CI skeleton was pulled forward so that every later step went through a gated pull request. Steps 2.3–2.8 then moved to the afternoon of 28 November, because the full SonarQube scan (33 minutes) and four CI fixes took the evening of the 27th. Each step was still finished faster than planned once it started: for example 2.3 took 40 minutes against a planned 90, because CI was already in place.
+
+- **Section 3 (usability and accessibility).** Planned for 27 Nov 23:30–00:30 (1 hour). It actually ran on **28 Nov 18:29–19:40 (about 1 hour 11 minutes)**, about 19 hours late because it depends on the Playwright set-up and seeded accounts from 2.6. The duration was close to plan: the extra 11 minutes came from Docker Desktop hanging during the frontend rebuild after the accessibility fix (it was restarted, and only the frontend image was rebuilt). CI confirmation of all 38 browser tests took another 50 minutes but needed no team time.
+
+- **Section 4 (security).** Planned for 28 Nov 00:30–01:30 (1 hour). It actually ran on **28 Nov 21:19–22:31 (about 1 hour 12 minutes)**. Two problems were diagnosed and solved inside that time instead of being worked around: the first ZAP run failed because ZAP buffers the app's SockJS notification channel, whose fallback polling used up the anonymous rate limit (fixed by blocking that channel under ZAP); and Dependency-Check 13.0.0 could not use the NVD API without a key (switched to NVD's official data feeds). The CI run that reproduced every result finished at 22:31.
+
+- **Section 5 (performance and recovery).** Planned for 28 Nov 01:30–03:00 (1.5 hours). It actually ran on **28 Nov 22:40–23:39 (about 1 hour)**, half an hour *under* plan, because k6 was already installed and the reset and seed scripts were reused. Inside that hour the recovery test needed three iterations (test data saved across separate transactions, then a Mockito spy that could not call a real interface method), and a stale keep-alive connection crashed the first k6 runner. A rate-limit flake in CI was fixed by 23:39.
+
+- **Overall.** Sections 3–5 together took about 3 hours 23 minutes against a planned 3 hours 30 minutes, so **their durations matched the plan; only their start was late**, inherited from the Section 2 slip. The slip was absorbed by running the three sections back to back on the evening of 28 November, each merged through CI before the next started. The weekly report (§2.9) records the slip and the control actions; §6.5 compares effort in hours.
+
+</div>
+` },
   ],
   'section-2-4-openapi-and-generator.md': [
     { before: '## 2.4.2', html: heading('Diagram: from specification to tests') + mermaid(`
