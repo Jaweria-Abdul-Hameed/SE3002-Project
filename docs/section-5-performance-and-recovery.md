@@ -113,6 +113,9 @@ so approval stops after 30 calls.
   5 users, 0 % failures, 0.99 and 4.93 requests/s. The same pattern (1 user slower at p95 than 5) appears on
   different hardware, which supports the warm-up explanation. The reported figures above remain the team
   machine's; the CI ones are in the artifact `performance-results`.
+- **Re-run by the team on 29 Nov** (same script and machine, `docs/evidence/perf/own-run/`): all four runs again
+  within the limits. p95 was 41.9 and 44.0 ms at 1 user and 38.5 and 37.0 ms at 5 users, with 0 % failures and
+  0.97 and 4.91–4.93 requests/s. The screenshots are in `docs/evidence/perf/screenshots/`.
 - **Risk PR-12** ("submitting is slow or fails under concurrent use") stays **Low**. It is now confirmed by
   measurement, not only by the spike.
 
