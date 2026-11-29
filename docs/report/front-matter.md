@@ -15,7 +15,7 @@
 | Upstream reference | https://github.com/Grashjs/cmms (Atlas CMMS) |
 | Baseline commit | `a3c7ce38adedeb90ac13c280e8ccad6622ff2a42` (2026-11-21), tag `baseline-a3c7ce3` |
 | Final build | `main`, CI run [46193986388](https://github.com/Jaweria-Abdul-Hameed/SE3002-Project/actions/runs/46193986388) (all jobs green, image deployed) |
-| Release decision | **RELEASE** with two deployment conditions (§6.7) |
+| Release decision | **RELEASE** with two deployment conditions (§6.8) |
 | Date | 29 November 2026 |
 
 ## Area ownership
@@ -49,6 +49,6 @@ Every member wrote and automated two use cases, and every member can be asked ab
 | Usability and accessibility (axe, Lighthouse, before and after) | 3 |
 | Defensive security (access matrix, ZAP passive, dependency audit) | 4 |
 | Performance (k6, 1 and 5 users, twice) and failure and recovery | 5 |
-| Completion report, findings with root cause, severity, risk and fix; residual risk; release decision; actual vs target for three release criteria | 6 |
+| Completion report, findings with root cause, severity, risk and fix; residual risk; release decision; actual vs target for three release criteria | 6, and the closing page "Release decision" (the report ends with it) |
 | AI-use record | Appendix A |
 | Repository contents, tool versions, evidence links | Appendix B |

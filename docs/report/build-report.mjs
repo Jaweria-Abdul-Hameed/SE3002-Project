@@ -423,6 +423,7 @@ const body = [
   '<nav id="toc"><h1>Contents</h1><ol id="toc-list"></ol></nav>',
   ...DOCS_ORDER.map((f) => `<section class="doc" data-file="${f}">${marked.parse(withAdditions(f, readFileSync(join(DOCS, f), 'utf8')))}</section>`),
   `<section class="doc">${marked.parse(appendix)}${heading('Screenshots: review comments on the pull requests')}${shots('evidence/ci/screenshots', [38])}${shots('evidence/defects/screenshots', [38])}${shots('evidence/security/screenshots', [38])}</section>`,
+  `<section class="doc">${marked.parse(readFileSync(join(HERE, 'closing.md'), 'utf8'))}</section>`,
 ].join('\n');
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><base href="${pathToFileURL(DOCS).href}/">
