@@ -58,6 +58,7 @@ A copy is kept outside the repository by Jaweria. The "Prompt" column refers to 
 | 31 | 2026-11-28 | Aun | Section 4: defensive security assessment | `tests/team/e2e/security/access-matrix.mjs` and `tests/security-access.spec.mjs` (8 access decisions AC-01..08 and 3 control checks SC-1..3, each recording role, action, expected, observed and evidence); `tests/team/security/zap-passive.mjs` (ZAP 2.17.0 in safe mode as the browser's proxy while UC-1, UC-2, UC-3 and the access checks run); `tests/team/security/dependency-check.mjs` (OWASP Dependency-Check 13.0.0 on the API JAR and the frontend lock file); CI steps and the `dependency-audit` job; `docs/section-4-security.md`; risk PR-13 added and PR-10 raised; traceability rows | Every expected decision was taken from the code (`RequestService`, `Request.canBe…By`, `Helper.java` roles) and probed through the API before the tests were written. The AI first listed the Limited Admin as allowed to submit; the role definition showed it is not, and the matrix was corrected. Two run problems were diagnosed rather than worked around: the 401 check got 429 (the per-IP anonymous limit), and under ZAP the SockJS channel fell back to polling and used up that limit. Dependency-Check 13.0.0 failed against the NVD API without a key, so the official NVD data feeds are used. Each CVE match was checked against its version range and how Atlas uses the library. Five matches were rejected as false positives, and the shaded Netty version was read from the JAR. The JWT key was compared by hash only and no token was forged (passive rules). Aun re-runs the three tools and takes his own screenshots. | Aun ✔ | S2 |
 | 32 | 2026-11-28 | Aun | Section 5: performance and recovery | `tests/team/perf/submit-request.k6.js` (one k6 script, 1 or 5 users, 10 s ramp-up + 70 s measured), `run-perf.mjs` (reset and seed before each of the 4 runs, environment record, results table), `seed-perf-users.mjs`; `ApproveFailureRecoveryIT` (Testcontainers PostgreSQL, Mockito spy on the request repository failing the approval's second write); CI step and `performance` job; `docs/section-5-performance-and-recovery.md`; results in `docs/evidence/perf` and `docs/evidence/recovery` | The 5-user limit is EX-4 from the test plan (27 Nov), set before any run. The AI chose one requester account per simulated user so that the per-user rate limit is not what gets measured. The first runner crashed on a stale keep-alive connection after the reset restarted nginx, so seeding now runs in a fresh process. The AI checked that e-mail is `@Async` before choosing the database write as the failure point. It proved the recovery test can fail by removing `@Transactional` temporarily (1 orphan work order, test red) and then restored the code. It explained the higher p95 at 1 user from the raw data (cold-start outliers in only 68 samples) instead of hiding it. In this PR's CI run one axe test failed because a test user's sign-in got a 429 (the anonymous limit); the shared sign-in helper now waits for the limit to refill instead of failing. Aun re-runs k6 and the recovery test himself and takes his own screenshots. | Aun ✔ | S2 |
 | 33 | 2026-11-29 | Jaweria, Mohsin, Aun | Section 6: completion report, final PDF and submission package | `docs/section-6-test-completion-report.md` (results by activity, exit criteria actual vs target, findings register with root cause, severity, risk and fix for every API, accessibility, security and performance finding, residual risk, estimation actuals, release decision); `docs/report/` (PDF builder: diagrams for the state machine, BR-1 boolean table, workflows, use cases, generator, defect lifecycle, fishbones, mutation loop, CI pipeline, attack surface, k6 workload, recovery sequence; the team's screenshots placed unchanged in their sections; a written explanation with the key findings under every one of the 109 tables, `docs/report/notes/`); estimation actuals in the test plan; 2.8 gate table updated | Every number in the completion report was taken from the final CI run (API 70 pass / 45 todo, Playwright 49, PIT 114/114) or from the section evidence, not from memory. Rendered diagrams were checked visually; a Mermaid label with a semicolon had produced stray states, and overlaid bar charts hid the 'before' values, so both were fixed. Estimation actuals are approximate (session and commit times) and are marked as such. The release decision and its two conditions were proposed by the AI from the exit criteria and open risks; the team reviewed the final PDF; Jaweria asked for planned-against-actual observations for Sections 3–5 and a per-mutant explanation of the 44 survivors, which were added; after checking the brief's "end with a release or hold decision", the report was reordered to end with the decision and a closing page restating actual vs target for EX-1, EX-2 and EX-4. | Jaweria ✔; Mohsin ✔; Aun ✔ | S2 |
+| 34 | 2026-11-28 to 2026-11-29 | Jaweria, Mohsin, Aun | Everything after Section 5 that was not a section deliverable: merging and the CI gate, evidence collection, review comments, commit attribution, the submission package | (1) **Merges and CI gate:** at Jaweria's instruction the AI added `system-tests` to the required checks of branch protection and merged PRs #28 (which marked #2–#27 merged), #30 (with #29), #31 and #32 from Jaweria's account, always with merge commits; PR #24 was left open and blocked. (2) **Review comments:** the AI drafted the review comments that Jaweria, Mohsin and Aun then posted on their pull requests and on issues #6, #8 and #11 from their own GitHub accounts. (3) **Screenshots and drawings:** the AI told the team which pages and links to capture and how (for example which JaCoCo rows, which DevTools panels); **all screenshots were taken by Jaweria**, and the hand-drawn CFG and the fishbone page were drawn by Jaweria (the fishbone copied from the report's diagram). The AI copied the files with their names unchanged into `docs/evidence/`, looked at the ones that could show secrets (the token screenshot 24a shows a refresh token that was already invalid after the k6 reset) and committed each folder under the member who owns that area: SonarQube and CI to Jaweria, defects (including the fishbone photo) to Mohsin, Sections 3–5 to Aun. (4) **Commit attribution:** every commit in this repository was made by the AI, with the author and committer set to the member who owns that area of work, as the teacher allowed. (5) **Two evidence files were redacted before they were committed:** the `setup_data` field was removed from the four `docs/evidence/perf/*/k6-summary.json` files because it held sign-in tokens (no measurement changed; `raw.json.gz` and `stdout.txt` are untouched, and the k6 script now drops the field itself), and `docs/evidence/security/zap/observed-routes.json`, a summary we derive from ZAP's history, was filtered to drop entries with no response (status 0); ZAP's own `zap-report.html` and `zap-alerts.json` are untouched, and the script now applies the same filter. (6) **Submission package:** the AI built the PDF and the zip (a fresh clone of `main` with `.git`), checked both against the brief's submission list, and reordered the report to end with the release decision. (7) **Integrity check:** asked about the brief's AI-use and plagiarism rules, the AI listed the points above that were not yet disclosed; this row was added at Jaweria's request so that nothing is left out | Every merge was checked to have all required checks green first, and each PR's status was read back afterwards (merged, or open and blocked for #24). The redactions were checked to remove only the token field and status-0 entries. The PDF inside the zip was compared byte for byte with the uploaded PDF. The miscounted prompt number of row 33 was corrected (S2-95, not S2-99): messages sent while the AI was working had not been counted. | Jaweria ✔; Mohsin: posted the drafted comments himself; Aun: posted the drafted comments himself | S2 |
 
 ## Not used
 
@@ -352,6 +353,236 @@ Prompts not tied to any row (for example, git housekeeping) are not listed here.
 
 ### Row 33 — Section 6: completion report, PDF and submission
 
-**S2-99** · 2026-11-29 12:55 UTC
+**S2-95** · 2026-11-29 12:54 UTC
 
 > if the fishbone is under mohisn area then let it be -- now do section 6 -- my roll no (Jaweria): 24I-3025, MohsinL 24I-3135, Aun: 24P-3099 -- i want the pdf to have everyting -- all tables and digarams drawn eso for section to -- eveb in the mutation part i want tables and explainations and i want state driargam boolena tables -- all working for every single part to be very clearly shown and idrams made explciity where needed -- and add the corresponing ss i took to their sextions in the pdf and i want you to not frame my ss or anythign -- jsut put them in as they are -- perffect report and ready the entire submission so we can be done and mark in the chat agaisn the rubric
+
+### Row 33 (continued) — table explanations, schedule observations, survivors, reviews, report ending
+
+**S2-96** · 2026-11-29 13:19 UTC
+
+> section is A -- in the pdf ofr each table youve made epxlain the table and its key finsidngs -- ad test to explain it --detialed and verbose
+
+**S2-97** · 2026-11-29 13:33 UTC
+
+> igure: planned schedule (actual effort in §6.5 -- this must have observayions added for section 3 4 5 -- fand for mutation testing -- explain in under the table of survinging mutants wwhy each one survives in extreme detail -- other wise i like the report
+
+**S2-98** · 2026-11-29 14:44 UTC
+
+> mohsin and aun confirmed -- tick them and rebuild -- and finalised everyhthign i need to submit
+
+**S2-99** · 2026-11-29 15:16 UTC
+
+> -- are all these things done [pasted from the brief or the app: "One submission per group: the PDF report and a zip of your Git repository (public GitHub link in the report). " […]]
+
+**S2-100** · 2026-11-29 15:17 UTC
+
+> fix the ending -- and also tell me that in the test plan there is an approach part -- what did we use for the approach
+
+### Row 34 — merges, CI gate, evidence collection, review comments, commit attribution, submission package
+
+Every prompt from S2-51 to S2-107 that is not listed under row 33, in order.
+
+**S2-51** · 2026-11-28 21:43 UTC
+
+> alright i have a question 00 im gonna merge but after merging im gonna read the docs and also do the ss and draw too -- my previous project made me comment and assign issues to my gorup memebrs (broken ci which is why i chanhed to this project) -- is it committing from everyone else and will the prs be acceptable
+
+**S2-52** · 2026-11-28 21:46 UTC
+
+> idk what to do -- can we merge from mine but ill have them comment later
+
+**S2-53** · 2026-11-28 21:46 UTC
+
+> idk what to do -- can we merge from mine but ill have them comment later -- answer here in chat first -- were on a time crunch -- will that be acceptable
+
+**S2-54** · 2026-11-28 21:47 UTC
+
+> does ci have the proper tests and sonarqube included
+
+**S2-55** · 2026-11-28 21:48 UTC
+
+> where can i confirm the tets and sonarqube thing -- will it show on github before merging rn
+
+**S2-56** · 2026-11-28 21:50 UTC
+
+> does this happend for fus -- confirm [pasted from the brief or the app: "GitHub Actions on every pull request: SonarQube, all tests and mutation. Block merge and deployment on failure" […]]
+
+**S2-57** · 2026-11-28 21:52 UTC
+
+> why merge 28 only -- does it merge all the other prs
+
+**S2-58** · 2026-11-28 21:53 UTC
+
+> so on github the open pull reuqest will ebcome closed after this
+
+**S2-59** · 2026-11-28 21:54 UTC
+
+> go
+
+**S2-60** · 2026-11-28 21:56 UTC
+
+> btw what ar eht eopen issues
+
+**S2-61** · 2026-11-28 21:59 UTC
+
+> wait first ill do the parts i have to do by hand and well commit those and tell me the comments i aun and mohsin need to do and ill tell tehm and then well move ahead to the issues and part 6 of this project (which i hope will lead to ending this -- first well perfect the repo)
+
+**S2-62** · 2026-11-28 22:01 UTC
+
+> for part 1 -- im taking the ss and hand done images and ill put them in the files -- based on which belongs to which you commit from their accounts and then we can do pr ci and merge
+
+**S2-63** · 2026-11-28 22:05 UTC
+
+> for the cyclomatic complexity -- there are many files its showinf -- exactly which one for ss
+
+**S2-64** · 2026-11-28 22:14 UTC
+
+> and for the technical debt one which links to ss
+
+**S2-65** · 2026-11-28 22:18 UTC
+
+> and for the branch protection one -- i find only the cover to ruleset thing -- do i do that
+
+**S2-66** · 2026-11-28 22:21 UTC
+
+> and for the fix pr commits one which part
+
+**S2-67** · 2026-11-28 22:24 UTC
+
+> and for the fix pr red run which part
+
+**S2-68** · 2026-11-28 22:27 UTC
+
+> now pr 24 syays merged and also says some tests not successful does that mean its blocked
+
+**S2-69** · 2026-11-28 22:31 UTC
+
+> does PIT represent the unit test statement or branch coverage or what
+
+**S2-70** · 2026-11-28 22:32 UTC
+
+> is it correct for the mutaitons and test strenght to 100% but line coverage to be 65%
+
+**S2-71** · 2026-11-28 22:35 UTC
+
+> what is Jacococ showing and what inscope methods to capture
+
+**S2-72** · 2026-11-28 22:37 UTC
+
+> it shows covered 69 percent
+
+**S2-73** · 2026-11-28 22:46 UTC
+
+> i took all of section 2 ss -- lmk where to place each
+
+**S2-74** · 2026-11-28 22:47 UTC
+
+> dont chnage the names or move them -- copy yhem if you have to by no name change and tell where each landed
+
+**S2-75** · 2026-11-28 22:49 UTC
+
+> im going number wise in the table above those will come
+
+**S2-76** · 2026-11-28 22:54 UTC
+
+> for # 16 -- request 368 what do i sign in which so i can take the ss
+
+**S2-77** · 2026-11-28 22:56 UTC
+
+> no but with f12 dev tools open
+
+**S2-78** · 2026-11-28 23:00 UTC
+
+> what about for 18 -- what password and what to ss
+
+**S2-79** · 2026-11-28 23:13 UTC
+
+> alr im going to sleep -- as a checklist i need to do ss form 18 onwards draw, have the pdf made, have the comments done -- basically section 6 and then were done and i can submit
+
+**S2-80** · 2026-11-28 23:13 UTC
+
+> last tell me the exact comments mohsin i and aun need to put and where -- eaxact tiels of closed/open pr or issue so i can ss it and give it to them
+
+**S2-81** · 2026-11-29 08:09 UTC
+
+> does it say anywhere that the ss must have my name or roll no or no?
+
+**S2-82** · 2026-11-29 08:40 UTC
+
+> in this one when i open the link it takes me to Ayesha administrators account -- is that suppossed to happen [pasted from the brief or the app: "#: 24 What: As requester1: F12 → Application → Local storage (the tokens) and Cookies (utm_tracking_data, with" […]]
+
+**S2-83** · 2026-11-29 08:47 UTC
+
+> on this when i click 'Doc' i only see requests things -- no CSP or anythign [pasted from the brief or the app: "What: F12 → Network → reload. Click the document row to see CSP, X-Frame-Options and Server: nginx/1.31.9. The" […]]
+
+**S2-84** · 2026-11-29 09:19 UTC
+
+> for ss 34 i get this [pasted from the brief or the app: "C:\Users\Jaweria\Projects\SQE-Project\tests\team\e2e>node tests/team/perf/run-perf.mjs node:internal/modules/c" […]]
+
+**S2-85** · 2026-11-29 09:34 UTC
+
+> for ss 35 -- there are 2 things there -- one red one green
+
+**S2-86** · 2026-11-29 09:34 UTC
+
+> no 35 is the one which has the main with deploy green
+
+**S2-87** · 2026-11-29 10:46 UTC
+
+> i was commenting on my prs and i remember my previous repo had assignemnts to the person do we need to do that -- dont do anythign to the ss rn
+
+**S2-88** · 2026-11-29 10:50 UTC
+
+> will it make a difference cuz rn i like hwo the repo is looking -- i dont wanna chnage things
+
+**S2-89** · 2026-11-29 10:51 UTC
+
+> where can i find the parts i have to hand draw and their workings so i can copy them
+
+**S2-90** · 2026-11-29 12:00 UTC
+
+> dpes the pdf say to draw by hand
+
+**S2-91** · 2026-11-29 12:22 UTC
+
+> for the fish bone i jsut copied the one you made
+
+**S2-92** · 2026-11-29 12:22 UTC
+
+> no but would that be correct -- are the fishbones correct to draw like that
+
+**S2-93** · 2026-11-29 12:24 UTC
+
+> btw im just asking for info -- do we havea state transiiton diagram in our thing
+
+**S2-94** · 2026-11-29 12:46 UTC
+
+> finally all ss and all handrawn images are there bring them here -- all commenting done -- evryhting reviewed as well
+
+**S2-101** · 2026-11-29 16:08 UTC
+
+> btw why does the submission exist in another directory -- and also is our zip adequate for what the pdf asks
+
+**S2-102** · 2026-11-29 16:08 UTC
+
+> the zip was to bascially containe things we have here in theis direcotry with the git reight
+
+**S2-103** · 2026-11-29 16:09 UTC
+
+> [pasted from the brief or the app: "7 AI use and plagiarism Academic integrity is graded strictly. • AI tools are allowed only if you check every " […]]
+
+**S2-104** · 2026-11-29 16:12 UTC
+
+> leave it -- otherwise is everythign fine
+
+**S2-105** · 2026-11-29 16:13 UTC
+
+> my files are read -- point to them so i can get them
+
+**S2-106** · 2026-11-29 16:15 UTC
+
+> were there no prompts after the section 5 one [pasted from the brief or the app: "Row 32 — Section 5: performance and recovery S2-50 · 2026-11-28 17:40 UTC can we do section 5 first -- before " […]]
+
+**S2-107** · 2026-11-29 16:16 UTC
+
+> mentuib everything -- i want nothing left out and update the pdf -- and finalize the submission'
