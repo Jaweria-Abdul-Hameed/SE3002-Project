@@ -146,7 +146,19 @@ own screenshot, drawing and review time (rounded to 0.5 h).
 | Control quality | Is the defect backlog under control? | open majors | 2 (D3, D6), both triaged and deferred with a reason |
 | | Did a fix regress? | reopen rate | **0 %** (D1 stayed fixed in every later run) |
 
-## 6.7 Release or hold decision
+## 6.7 Lessons learned
+
+1. **Coverage is not strength.** Coverage was 100 % while the mutation score was 61 %. Only the survivor
+   analysis showed the weak assertions.
+2. **Write the state model down.** D1, D4 and D5 share one root cause, a state split over two fields. A
+   written lifecycle and state-transition tests found all three in minutes.
+3. **Environment limits shape test design.** The anonymous rate limit (20/min) affected the UI login, the 401
+   check, the ZAP run and k6. Each was solved deliberately: session injection, waiting out the limit, blocking
+   SockJS under ZAP, and one account per simulated user.
+4. **Prove that a test can fail.** The fix PR failed before the fix, PR #24 is blocked, and the recovery test
+   fails without `@Transactional`.
+
+## 6.8 Release or hold decision
 
 **Decision: RELEASE the module (go), with two mandatory deployment conditions.**
 
@@ -163,15 +175,3 @@ Conditions before any real deployment (these are configuration, not module code)
 
 Accepted residual risk, recorded for the next release: D3, D6 (major, deferred with reasons), D2, D4, D5, the
 W-series status codes, the remaining accessibility issues on the list pages, and SEC-2, SEC-4 to SEC-6.
-
-## 6.8 Lessons learned
-
-1. **Coverage is not strength.** Coverage was 100 % while the mutation score was 61 %. Only the survivor
-   analysis showed the weak assertions.
-2. **Write the state model down.** D1, D4 and D5 share one root cause, a state split over two fields. A
-   written lifecycle and state-transition tests found all three in minutes.
-3. **Environment limits shape test design.** The anonymous rate limit (20/min) affected the UI login, the 401
-   check, the ZAP run and k6. Each was solved deliberately: session injection, waiting out the limit, blocking
-   SockJS under ZAP, and one account per simulated user.
-4. **Prove that a test can fail.** The fix PR failed before the fix, PR #24 is blocked, and the recovery test
-   fails without `@Transactional`.
