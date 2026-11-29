@@ -344,8 +344,33 @@ const DOCS_ORDER = [
   'ai-use-record.md',
 ];
 
+// An explanation (what the table shows and its key findings) under every table of every document.
+const NOTES = Object.assign({},
+  ...(await Promise.all(readdirSync(join(HERE, 'notes')).filter((f) => f.endsWith('.mjs'))
+    .map((f) => import(pathToFileURL(join(HERE, 'notes', f)).href)))).map((m) => m.default));
+const isSeparator = (l) => /^\|[\s:|-]*-[\s:|-]*\|$/.test(l.trim());
+function withNotes(file, md) {
+  const notes = NOTES[file];
+  if (!notes) return md;
+  const lines = md.split(/\r?\n/);
+  const out = [];
+  let t = 0;
+  for (let i = 0; i < lines.length; i++) {
+    out.push(lines[i]);
+    if (isSeparator(lines[i])) {
+      while (i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) out.push(lines[++i]);
+      if (notes[t] === undefined) throw new Error(`${file}: no explanation for table ${t + 1}`);
+      out.push('', `<div class="note">\n\n${notes[t]}\n\n</div>`, '');
+      t++;
+    }
+  }
+  if (t !== notes.length) throw new Error(`${file}: ${t} tables but ${notes.length} explanations`);
+  return out.join('\n');
+}
+
 function withAdditions(file, md) {
   if (file === 'ai-use-record.md') md = md.replace(/^# AI-use record/m, '# Appendix A — AI-use record');
+  md = withNotes(file, md);
   const lines = md.split(/\r?\n/);
   for (const a of ADD[file] ?? []) {
     if (a.end) { lines.push('', a.html, ''); continue; }
@@ -366,8 +391,8 @@ marked.use({
   },
 });
 
-const front = readFileSync(join(HERE, 'front-matter.md'), 'utf8').replaceAll('{{SECTION}}', process.env.REPORT_SECTION ?? '—');
-const appendix = readFileSync(join(HERE, 'appendix.md'), 'utf8');
+const front = withNotes('front-matter.md', readFileSync(join(HERE, 'front-matter.md'), 'utf8').replaceAll('{{SECTION}}', process.env.REPORT_SECTION ?? '—'));
+const appendix = withNotes('appendix.md', readFileSync(join(HERE, 'appendix.md'), 'utf8'));
 const body = [
   `<section class="front">${marked.parse(front)}</section>`,
   '<nav id="toc"><h1>Contents</h1><ol id="toc-list"></ol></nav>',
@@ -385,6 +410,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><base href="${pat
   h2 { font-size: 14pt; color: #12306b; margin-top: 18px; page-break-after: avoid; }
   h3 { font-size: 12pt; color: #23407a; page-break-after: avoid; }
   h3.added { border-left: 4px solid #4a5cf0; padding-left: 8px; }
+  div.note { background: #f4f7fd; border-left: 4px solid #8aa1d6; padding: 6px 10px; margin: 4px 0 14px; font-size: 9.6pt; page-break-inside: auto; }
+  div.note p { margin: 4px 0; }
   table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 8.6pt; page-break-inside: auto; }
   tr { page-break-inside: avoid; }
   th, td { border: 1px solid #9aa4b5; padding: 3px 5px; vertical-align: top; text-align: left; }
